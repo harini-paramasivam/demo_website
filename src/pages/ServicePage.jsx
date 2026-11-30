@@ -230,6 +230,16 @@ export default function ServicePage() {
     }
   }, [location.hash, s]);
 
+  useEffect(() => {
+    if (s?.title) {
+      document.title = `${s.title} | Velvora Solutions`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && s.summary) {
+        metaDesc.setAttribute('content', s.summary);
+      }
+    }
+  }, [s]);
+
   if (!s) return <Navigate to="/not-found" replace />;
 
   const others = services.filter((x) => x.slug !== s.slug);

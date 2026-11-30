@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -16,6 +17,16 @@ import { PageHero, EmptyState } from '../components/ui.jsx';
 export default function ResourcePage({ type }) {
   const c = content[type] || { title: 'Resources', intro: '', items: [] };
   const crumbs = type === 'blog' ? ['Blog'] : ['Resources', c.title];
+
+  useEffect(() => {
+    if (c?.title) {
+      document.title = `${c.title} | Velvora Solutions`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && c.intro) {
+        metaDesc.setAttribute('content', c.intro);
+      }
+    }
+  }, [c]);
 
   return (
     <>

@@ -54,10 +54,17 @@ export default function SolutionsOverview() {
     return solutionsData.find((s) => s.id === activeSolutionId) || solutionsData[0];
   }, [activeSolutionId]);
 
-  // Sync active solution whenever URL slug changes
+  // Sync active solution and SEO title/description whenever URL slug changes
   useEffect(() => {
     if (matchedSolution) {
       setActiveSolutionId(matchedSolution.id);
+      document.title = `${matchedSolution.title} Solutions | Velvora Solutions`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && matchedSolution.summary) {
+        metaDesc.setAttribute('content', matchedSolution.summary);
+      }
+    } else {
+      document.title = 'Industry & Workflow Solutions | Velvora Solutions';
     }
   }, [matchedSolution]);
 

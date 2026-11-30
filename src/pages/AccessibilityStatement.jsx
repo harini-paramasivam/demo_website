@@ -1,8 +1,16 @@
+import { useEffect } from 'react';
 import { Mail } from 'lucide-react';
 import { company } from '../data/site.js';
 import { PageHero } from '../components/ui.jsx';
 
 export default function AccessibilityStatement() {
+  useEffect(() => {
+    document.title = 'Accessibility Statement | Velvora Solutions';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', 'Velvora Solutions accessibility statement and commitment to WCAG 2.2 Level AA conformance.');
+    }
+  }, []);
   return (
     <>
       <PageHero
