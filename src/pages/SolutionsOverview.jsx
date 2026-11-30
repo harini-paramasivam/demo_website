@@ -296,16 +296,16 @@ export default function SolutionsOverview() {
                     {solutionsData.map((sol) => {
                       const isSelected = sol.id === activeSolution.id;
                       return (
-                        <button
+                        <Link
                           key={sol.id}
-                          type="button"
+                          to={`/solutions/${sol.slug}`}
                           className={`sol-spotlight-nav-pill${isSelected ? ' is-active' : ''}`}
                           onClick={() => selectSolution(sol, false)}
                           aria-selected={isSelected}
                         >
                           <Icon name={sol.icon} size={13} />
                           <span>{sol.title}</span>
-                        </button>
+                        </Link>
                       );
                     })}
                   </div>
@@ -484,15 +484,15 @@ export default function SolutionsOverview() {
 
                         {/* Card Action Buttons */}
                         <div className="sol-bento-card__actions">
-                          <button
-                            type="button"
+                          <Link
+                            to={`/solutions/${sol.slug}`}
                             className="sol-bento-inspect-btn"
                             onClick={() => selectSolution(sol, true)}
                             title="Inspect in Flagship Spotlight"
                           >
                             <Workflow size={13} />
                             <span>Inspect Spotlight</span>
-                          </button>
+                          </Link>
                           <Link
                             to={`/contact?subject=${encodeURIComponent(sol.ctaSubject || sol.title)}`}
                             className="sol-bento-enquire-btn"
@@ -589,15 +589,15 @@ function SolutionsMatrixTable({ solutions, onSelect }) {
               </td>
               <td>
                 <div className="sol-matrix-actions">
-                  <button
-                    type="button"
+                  <Link
+                    to={`/solutions/${sol.slug}`}
                     onClick={() => onSelect(sol)}
                     className="sol-matrix-blueprint-btn"
                     title="Inspect in Flagship Spotlight"
                   >
                     <Workflow size={13} />
                     <span>Inspect Spotlight</span>
-                  </button>
+                  </Link>
                   <Link
                     to={`/contact?subject=${encodeURIComponent(sol.ctaSubject || sol.title)}`}
                     className="sol-matrix-enquire-link"

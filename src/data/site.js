@@ -621,7 +621,7 @@ export const nav = [
     items: [
       { label: 'Company Overview', to: '/about/company-overview' },
       { label: 'Our Team', to: '/about/our-team' },
-      { label: 'Partner With Velvora', to: '/partner' },
+      { label: 'Partner With Velvora', to: '/about/partner-with-us' },
     ],
   },
   {
@@ -890,7 +890,7 @@ export const nav = [
   {
     label: 'Resources',
     items: [
-      { label: 'Insights', to: '/resources/insights' },
+      { label: 'Insights', to: '/insights' },
       { label: 'News & Events', to: '/resources/news-events' },
       { label: 'Case Studies', to: '/case-studies' },
       { label: 'Client Testimonials', to: '/resources/client-testimonials' },
