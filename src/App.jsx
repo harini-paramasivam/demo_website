@@ -85,6 +85,11 @@ export default function App() {
           <Route path="/solutions" element={<SolutionsOverview />} />
           <Route path="/solutions/:slug" element={<SolutionsOverview />} />
           <Route path="/solutions-overview" element={<Navigate to="/solutions" replace />} />
+          <Route path="/industries" element={<Navigate to="/solutions" replace />} />
+          <Route path="/industries/:slug" element={<SolutionsOverview />} />
+          <Route path="/services/pdf-accessibility" element={<Navigate to="/services/digital-accessibility" replace />} />
+          <Route path="/services/xml-services" element={<Navigate to="/services/xml" replace />} />
+          <Route path="/training/pdf-accessibility-training" element={<Navigate to="/training/digital-accessibility-training" replace />} />
           <Route path="/services/:slug" element={<ServicePage />} />
           <Route path="/resources/insights" element={<Insights />} />
           <Route path="/insights" element={<Insights />} />
