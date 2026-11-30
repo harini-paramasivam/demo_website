@@ -28,6 +28,21 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/about", "destination": "/about/company-overview", "permanent": true },
+    { "source": "/about/careers", "destination": "/careers", "permanent": true },
+    { "source": "/partner", "destination": "/about/partner-with-us", "permanent": true },
+    { "source": "/partner-with-us", "destination": "/about/partner-with-us", "permanent": true },
+    { "source": "/solutions-overview", "destination": "/solutions", "permanent": true },
+    { "source": "/industries", "destination": "/solutions", "permanent": true },
+    { "source": "/services/pdf-accessibility", "destination": "/services/digital-accessibility", "permanent": true },
+    { "source": "/services/xml-services", "destination": "/services/xml", "permanent": true },
+    { "source": "/training-and-internships", "destination": "/training", "permanent": true },
+    { "source": "/services/accessibility-training-and-consulting", "destination": "/training", "permanent": true },
+    { "source": "/training/pdf-accessibility-training", "destination": "/training/digital-accessibility-training", "permanent": true },
+    { "source": "/resources/insights", "destination": "/insights", "permanent": true },
+    { "source": "/faq", "destination": "/services", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

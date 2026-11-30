@@ -198,4 +198,12 @@ for (const item of routes) {
   count++;
 }
 
-console.log(`Successfully generated ${count} static HTML route files.`);
+// Generate 404.html with noindex for server-level 404 handling
+let notFoundHtml = templateHtml;
+notFoundHtml = notFoundHtml.replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found | Velvora Solutions</title>');
+notFoundHtml = notFoundHtml.replace(/<meta name="description" content="[\s\S]*?"\s*\/?>/, '<meta name="description" content="The requested page could not be found on Velvora Solutions." />');
+notFoundHtml = notFoundHtml.replace(/<meta name="robots" content="[\s\S]*?"\s*\/?>/, '<meta name="robots" content="noindex, nofollow" />');
+notFoundHtml = notFoundHtml.replace(/<link rel="canonical" href="[\s\S]*?"\s*\/?>/, '');
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+
+console.log(`Successfully generated ${count} static HTML route files + dist/404.html.`);
