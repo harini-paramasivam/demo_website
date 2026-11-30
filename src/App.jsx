@@ -33,6 +33,13 @@ function ScrollToTop() {
   useEffect(() => {
     window.scrollTo(0, 0);
     document.getElementById('main')?.focus({ preventScroll: true });
+
+    // Ensure canonical link tag matches current route for search crawlers
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonicalLink) {
+      const cleanPath = pathname === '/' ? '' : pathname;
+      canonicalLink.setAttribute('href', `https://www.velvorasolutions.com${cleanPath}`);
+    }
   }, [pathname]);
   return null;
 }
