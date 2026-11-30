@@ -1,0 +1,51 @@
+# Velvora Solutions
+
+> Velvora Solutions is a technology services company specialising in digital accessibility, ePublishing and document automation. We help schools, universities, publishers and businesses make digital content accessible and compliant with global standards including WCAG 2.2, PDF/UA, Section 508, ADA and the European Accessibility Act (EAA).
+
+Velvora Solutions is based in Chennai & Cuddalore, Tamil Nadu, India, and serves clients in India and internationally. Core capabilities include PDF accessibility remediation, accessibility audits, accessible EPUB and eBook production, accessible web development, AI-driven document automation and data solutions. Velvora also runs live online PDF accessibility training programs in English and Tamil.
+
+Key facts:
+- Company type: IT services - Digital Accessibility, ePublishing and Technology Solutions
+- Primary audiences: K-12 schools, colleges and universities, publishers, enterprises with compliance requirements
+- Standards supported: WCAG 2.1/2.2 (AA), PDF/UA (ISO 14289), Section 508, ADA, EN 301 549, EPUB Accessibility 1.1
+- Training languages: English, Tamil
+- Contact: info@velvorasolutions.com | +91 9500834236
+
+## Company
+
+- [About Velvora Solutions](https://www.velvorasolutions.com/about): Who we are, our mission, and why organisations choose Velvora for accessibility and ePublishing
+- [Contact Us](https://www.velvorasolutions.com/contact): Request a quote, a free accessibility assessment, or a consultation
+
+## Digital Accessibility Services
+
+- [PDF Accessibility Remediation](https://www.velvorasolutions.com/services/pdf-accessibility-remediation): Tagging, reading order, alt text, tables and forms remediated to PDF/UA and WCAG standards
+- [Accessibility Audits & Testing](https://www.velvorasolutions.com/services/accessibility-audit): Manual and automated testing of documents, websites and learning materials with detailed conformance reports
+- [WCAG Compliance Services](https://www.velvorasolutions.com/services/wcag-compliance): End-to-end support to reach and maintain WCAG 2.2 AA conformance
+- [Accessible Course Materials for Education](https://www.velvorasolutions.com/solutions/education): Accessible syllabi, lecture notes, question papers and learning content for schools and universities
+
+## ePublishing Services
+
+- [EPUB Conversion & Accessible eBooks](https://www.velvorasolutions.com/services/epub-conversion): Born-accessible EPUB 3 production and conversion of legacy print and PDF files
+- [Digital Publishing Workflows](https://www.velvorasolutions.com/services/epublishing): Typesetting, XML workflows and multi-format digital publishing for publishers
+
+## Technology Solutions
+
+- [Accessible Web Development](https://www.velvorasolutions.com/services/web-development): Inclusive, standards-compliant websites built accessible from the start
+- [AI & Document Automation](https://www.velvorasolutions.com/services/document-automation): AI-assisted workflows that reduce manual document processing and remediation effort
+- [Data Solutions](https://www.velvorasolutions.com/services/data-solutions): Data conversion, structuring and content management at scale
+
+## Training
+
+- [PDF Accessibility Training Program](https://www.velvorasolutions.com/training/pdf-accessibility): Live online, instructor-led training in English and Tamil covering PDF tagging, remediation and compliance checks
+
+## Resources
+
+- [Blog](https://www.velvorasolutions.com/blog): Guides and updates on digital accessibility, compliance and ePublishing
+- [FAQs](https://www.velvorasolutions.com/faq): Common questions about accessibility standards, project timelines and pricing
+
+## Optional
+
+- [Case Studies](https://www.velvorasolutions.com/case-studies): Examples of accessibility and ePublishing projects delivered
+- [Careers](https://www.velvorasolutions.com/careers): Open roles at Velvora Solutions
+- [Privacy Policy](https://www.velvorasolutions.com/privacy-policy)
+- [Accessibility Statement](https://www.velvorasolutions.com/accessibility-statement): Velvora's own commitment to website accessibility

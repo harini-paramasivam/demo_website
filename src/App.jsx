@@ -68,6 +68,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
 
+          <Route path="/about" element={<Navigate to="/about/company-overview" replace />} />
           <Route path="/about/company-overview" element={<CompanyOverview />} />
           <Route path="/about/our-team" element={<OurTeam />} />
           <Route path="/about/careers" element={<Navigate to="/careers" replace />} />
@@ -96,6 +97,7 @@ export default function App() {
           <Route path="/blog" element={<BlogOverview />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/faq" element={<Navigate to="/services" replace />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatement />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />

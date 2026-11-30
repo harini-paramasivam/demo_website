@@ -559,6 +559,7 @@ export const trainingPrograms = [
   },
   {
     id: 'digital-accessibility-training',
+    aliases: ['pdf-accessibility', 'pdf-accessibility-training'],
     category: 'publishing',
     title: 'Digital Accessibility Training',
     tag: 'Universal Inclusion & Compliance',
@@ -926,7 +927,7 @@ export function getTrainingProgramBySlug(slug) {
   if (!slug) return null;
   const cleanSlug = slug.toLowerCase().trim();
   return trainingPrograms.find(
-    (p) => p.id === cleanSlug || p.id.replace(/-training$/, '') === cleanSlug
+    (p) => p.id === cleanSlug || p.id.replace(/-training$/, '') === cleanSlug || (p.aliases && p.aliases.includes(cleanSlug))
   ) || null;
 }
 

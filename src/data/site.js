@@ -348,7 +348,7 @@ export const solutionsData = [
   {
     id: 'universities-edtech-solution',
     slug: 'universities',
-    aliases: ['universities', 'universities-edtech', 'edtech', 'universities-edtech-solution'],
+    aliases: ['universities', 'universities-edtech', 'edtech', 'education', 'universities-edtech-solution'],
     category: 'industry',
     categoryLabel: 'By Industry',
     title: 'Universities and EdTech',
@@ -957,7 +957,7 @@ export const teamMembers = [
 export const services = [
   {
     slug: 'epublishing',
-    aliases: ['publishing-epublishing', 'epublishing-services'],
+    aliases: ['publishing-epublishing', 'epublishing-services', 'epub-conversion'],
     title: 'ePublishing Services',
     pageTitle: 'ePublishing Services | Velvora Solutions',
     metaDesc: 'Conversion, formatting, and multi-format delivery of books and journals in EPUB 2/3, PDF, and web formats by Velvora Solutions.',
@@ -1057,7 +1057,7 @@ export const services = [
   },
   {
     slug: 'digital-accessibility',
-    aliases: ['document-accessibility', 'website-accessibility', 'accessibility'],
+    aliases: ['document-accessibility', 'website-accessibility', 'accessibility', 'pdf-accessibility-remediation', 'accessibility-audit', 'wcag-compliance'],
     title: 'Digital Accessibility',
     pageTitle: 'Digital Accessibility Services | Velvora Solutions',
     metaDesc: 'Complete digital accessibility audits, remediation and creation for EPUB 2/3, web, PDF, Word, PowerPoint, and Excel conforming to WCAG 2.2, PDF/UA, and Section 508.',
@@ -1673,7 +1673,7 @@ export const services = [
   },
   {
     slug: 'ai-automation',
-    aliases: ['ai', 'automation', 'ai-and-automation', 'ai-services'],
+    aliases: ['ai', 'automation', 'ai-and-automation', 'ai-services', 'document-automation'],
     title: 'AI and Automation Services',
     pageTitle: 'AI & Workflow Automation Services | Velvora Solutions',
     metaDesc: 'Practical AI pipelines, intelligent document processing, NLP extraction, and human-in-the-loop automated QA workflows engineered by Velvora Solutions.',
@@ -1868,7 +1868,7 @@ export const services = [
   },
   {
     slug: 'data-analytics',
-    aliases: ['analytics', 'business-intelligence', 'bi', 'data'],
+    aliases: ['analytics', 'business-intelligence', 'bi', 'data', 'data-solutions'],
     title: 'Data Analytics & Business Intelligence',
     pageTitle: 'Data Analytics & Business Intelligence Services | Velvora Solutions',
     metaDesc: 'Executive telemetry dashboards, predictive modeling, ETL data pipelines, and actionable business intelligence engineered by Velvora Solutions.',
