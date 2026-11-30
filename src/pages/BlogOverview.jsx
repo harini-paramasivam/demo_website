@@ -23,7 +23,7 @@ import { PageHero } from '../components/ui.jsx';
 export default function BlogOverview() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [visibleCount, setVisibleCount] = useState(24);
 
   // SEO Document Title and Meta Description
   useEffect(() => {
@@ -71,13 +71,13 @@ export default function BlogOverview() {
 
   const handleCategoryChange = (catId) => {
     setSelectedCategory(catId);
-    setVisibleCount(6);
+    setVisibleCount(24);
   };
 
   const handleClearFilters = () => {
     setSelectedCategory('all');
     setSearchQuery('');
-    setVisibleCount(6);
+    setVisibleCount(24);
   };
 
   const hasActiveFilters = selectedCategory !== 'all' || searchQuery.trim().length > 0;
