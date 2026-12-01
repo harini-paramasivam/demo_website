@@ -35,6 +35,7 @@ import {
   Check,
 } from 'lucide-react';
 import { services } from '../data/site.js';
+import { getSeoForPath } from '../data/seoMetadata.js';
 import Icon from '../components/Icon.jsx';
 import { PageHero } from '../components/ui.jsx';
 import EpublishingProductionWheel from '../components/EpublishingProductionWheel.jsx';
@@ -230,17 +231,9 @@ export default function ServicePage() {
     }
   }, [location.hash, s]);
 
-  useEffect(() => {
-    if (s?.title) {
-      document.title = `${s.title} | Velvora Solutions`;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && s.summary) {
-        metaDesc.setAttribute('content', s.summary);
-      }
-    }
-  }, [s]);
+  if (!s) return <Navigate to="/404" replace />;
 
-  if (!s) return <Navigate to="/not-found" replace />;
+  const seoH1 = getSeoForPath(`/services/${s.slug}`)?.h1 || s.title;
 
   const others = services.filter((x) => x.slug !== s.slug);
 
@@ -261,7 +254,7 @@ export default function ServicePage() {
       {/* ========================================================================= */}
       <PageHero
         eyebrow="Specialized Practice"
-        title={s.title}
+        title={seoH1}
         crumbs={['Services', s.title]}
       >
         {s.overview}

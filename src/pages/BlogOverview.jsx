@@ -25,18 +25,6 @@ export default function BlogOverview() {
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(24);
 
-  // SEO Document Title and Meta Description
-  useEffect(() => {
-    document.title = 'Industry Blog & Knowledge Hub | Digital Publishing, WCAG & PDF/UA | Velvora Solutions';
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Explore technical guides, compliance roadmaps, and industry insights on Digital Publishing, EPUB 3, XML workflows, WCAG 2.2, PDF/UA compliance, and AI automation by Velvora Solutions.'
-      );
-    }
-  }, []);
-
   const featured = useMemo(() => getFeaturedArticle(), []);
 
   // Category counts

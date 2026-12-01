@@ -30,16 +30,8 @@ export default function CaseStudyDetailPage() {
   const caseStudy = getCaseStudyBySlug(slug);
   const allCaseStudies = getAllCaseStudies();
 
-  // Scroll to top and set document title / meta description
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (caseStudy) {
-      document.title = `${caseStudy.title} | Case Studies | Velvora Solutions`;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && caseStudy.summary) {
-        metaDesc.setAttribute('content', caseStudy.summary);
-      }
-    }
   }, [slug, caseStudy]);
 
   if (!caseStudy) {

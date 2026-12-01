@@ -44,10 +44,6 @@ const whyWorkPoints = [
 ];
 
 export default function AboutCareers() {
-  useEffect(() => {
-    document.title = 'Build Your Career with Velvora | Velvora Solutions';
-  }, []);
-
   return (
     <>
       <PageHero

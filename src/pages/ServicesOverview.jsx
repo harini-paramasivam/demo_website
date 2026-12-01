@@ -256,15 +256,11 @@ const serviceGroups = [
 ];
 
 export default function ServicesOverview() {
-  useEffect(() => {
-    document.title = 'Complete Content, Technology, and Marketing Services | Velvora Solutions';
-  }, []);
-
   return (
     <>
       <PageHero
         eyebrow="Services Overview"
-        title="Complete Content, Technology, and Marketing Services Under One Roof"
+        title="Digital Accessibility, Publishing & Technology Services"
         crumbs={['Home', 'Services']}
       >
         From the first page layout to the final accessible file, and from manual workflows to automated insight and digital promotion, Velvora supports every stage of your content life cycle. Combine services in one project or choose only what you need.

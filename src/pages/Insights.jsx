@@ -88,14 +88,6 @@ function playBroadcastChime() {
 
 export default function Insights() {
   useReveal();
-
-  useEffect(() => {
-    document.title = 'Insights, Media & Research Hub | Velvora Solutions';
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', 'Explore Velvora Solutions insights, whitepapers, podcasts, and research on publishing technology and accessibility.');
-    }
-  }, []);
   const [activeTab, setActiveTab] = useState('all');
   const [activeMedia, setActiveMedia] = useState(null); // { type: 'podcast' | 'video', item }
   const [isPlaying, setIsPlaying] = useState(false);
@@ -494,7 +486,7 @@ export default function Insights() {
       {/* PAGE HERO */}
       <PageHero
         eyebrow="Knowledge & Multimedia Hub"
-        title="Velvora Insights"
+        title="Insights & Resources"
         crumbs={['Home', 'Resources', 'Insights']}
       >
         Explore in-depth articles, real-world case snapshots, practical checklists, 10 podcast episodes, and 10 video guides covering publishing, accessibility, AI, and analytics.

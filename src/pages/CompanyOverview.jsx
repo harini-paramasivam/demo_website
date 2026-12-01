@@ -80,10 +80,6 @@ const accreditations = [
 ];
 
 export default function CompanyOverview() {
-  useEffect(() => {
-    document.title = 'About Velvora Solutions | Company Overview';
-  }, []);
-
   return (
     <>
       <PageHero

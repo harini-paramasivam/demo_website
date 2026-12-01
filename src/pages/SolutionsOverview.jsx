@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { PageHero } from '../components/ui.jsx';
 import { solutionsData } from '../data/site.js';
+import { getSeoForPath } from '../data/seoMetadata.js';
 import Icon from '../components/Icon.jsx';
 import { useReveal } from '../components/hooks.jsx';
 
@@ -54,17 +55,10 @@ export default function SolutionsOverview() {
     return solutionsData.find((s) => s.id === activeSolutionId) || solutionsData[0];
   }, [activeSolutionId]);
 
-  // Sync active solution and SEO title/description whenever URL slug changes
+  // Sync active solution whenever URL slug changes
   useEffect(() => {
     if (matchedSolution) {
       setActiveSolutionId(matchedSolution.id);
-      document.title = `${matchedSolution.title} Solutions | Velvora Solutions`;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && matchedSolution.summary) {
-        metaDesc.setAttribute('content', matchedSolution.summary);
-      }
-    } else {
-      document.title = 'Industry & Workflow Solutions | Velvora Solutions';
     }
   }, [matchedSolution]);
 
@@ -117,7 +111,11 @@ export default function SolutionsOverview() {
       {/* 1. MASTER FUTURISTIC HERO BANNER */}
       <PageHero
         eyebrow={slug && activeSolution ? `${activeSolution.tag} Solution` : 'Solutions Architecture'}
-        title={slug && activeSolution ? activeSolution.title : 'Enterprise Architectures Engineered for Scale'}
+        title={
+          slug && activeSolution
+            ? getSeoForPath(`/solutions/${activeSolution.slug}`)?.h1 || activeSolution.title
+            : 'Enterprise Architectures Engineered for Scale'
+        }
       >
         {slug && activeSolution
           ? `Purpose-built architecture and delivery frameworks engineered specifically for ${activeSolution.title.toLowerCase()}. Explore operational challenges, workflow blueprints, and verified benefits.`
@@ -296,16 +294,16 @@ export default function SolutionsOverview() {
                     {solutionsData.map((sol) => {
                       const isSelected = sol.id === activeSolution.id;
                       return (
-                        <button
+                        <Link
                           key={sol.id}
-                          type="button"
+                          to={`/solutions/${sol.slug}`}
                           className={`sol-spotlight-nav-pill${isSelected ? ' is-active' : ''}`}
                           onClick={() => selectSolution(sol, false)}
                           aria-selected={isSelected}
                         >
                           <Icon name={sol.icon} size={13} />
                           <span>{sol.title}</span>
-                        </button>
+                        </Link>
                       );
                     })}
                   </div>
@@ -484,15 +482,15 @@ export default function SolutionsOverview() {
 
                         {/* Card Action Buttons */}
                         <div className="sol-bento-card__actions">
-                          <button
-                            type="button"
+                          <Link
+                            to={`/solutions/${sol.slug}`}
                             className="sol-bento-inspect-btn"
                             onClick={() => selectSolution(sol, true)}
                             title="Inspect in Flagship Spotlight"
                           >
                             <Workflow size={13} />
                             <span>Inspect Spotlight</span>
-                          </button>
+                          </Link>
                           <Link
                             to={`/contact?subject=${encodeURIComponent(sol.ctaSubject || sol.title)}`}
                             className="sol-bento-enquire-btn"
@@ -589,15 +587,15 @@ function SolutionsMatrixTable({ solutions, onSelect }) {
               </td>
               <td>
                 <div className="sol-matrix-actions">
-                  <button
-                    type="button"
+                  <Link
+                    to={`/solutions/${sol.slug}`}
                     onClick={() => onSelect(sol)}
                     className="sol-matrix-blueprint-btn"
                     title="Inspect in Flagship Spotlight"
                   >
                     <Workflow size={13} />
                     <span>Inspect Spotlight</span>
-                  </button>
+                  </Link>
                   <Link
                     to={`/contact?subject=${encodeURIComponent(sol.ctaSubject || sol.title)}`}
                     className="sol-matrix-enquire-link"

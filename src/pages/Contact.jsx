@@ -20,10 +20,6 @@ import { company } from '../data/site.js';
 import { PageHero } from '../components/ui.jsx';
 
 export default function Contact() {
-  useEffect(() => {
-    document.title = 'Contact Us | Velvora Solutions';
-  }, []);
-
   const [f, setF] = useState({
     name: '',
     email: '',
@@ -177,7 +173,7 @@ export default function Contact() {
     <>
       <PageHero
         eyebrow="Get In Touch"
-        title="Contact Us"
+        title="Contact Velvora Solutions"
         crumbs={['Contact Us']}
       >
         <p className="contact-hero-tagline">

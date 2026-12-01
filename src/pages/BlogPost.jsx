@@ -125,21 +125,9 @@ export default function BlogPost() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // SEO Optimization & Structured Data Injection
+  // Structured Data & Keywords Injection (core head tags managed by seoMetadata)
   useEffect(() => {
     if (!article) return;
-
-    // Document Title
-    document.title = `${article.metaTitle || article.title} | Velvora Solutions`;
-
-    // Meta Description
-    let metaDescTag = document.querySelector('meta[name="description"]');
-    if (!metaDescTag) {
-      metaDescTag = document.createElement('meta');
-      metaDescTag.name = 'description';
-      document.head.appendChild(metaDescTag);
-    }
-    metaDescTag.setAttribute('content', article.metaDesc || article.summary);
 
     // Meta Keywords
     if (article.keywords && article.keywords.length > 0) {
@@ -150,25 +138,6 @@ export default function BlogPost() {
         document.head.appendChild(metaKeywordsTag);
       }
       metaKeywordsTag.setAttribute('content', article.keywords.join(', '));
-    }
-
-    // Open Graph Metadata
-    const setOgTag = (property, content) => {
-      let tag = document.querySelector(`meta[property="${property}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute('property', property);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', content);
-    };
-
-    setOgTag('og:title', article.title);
-    setOgTag('og:description', article.summary);
-    setOgTag('og:type', 'article');
-    setOgTag('og:url', window.location.href);
-    if (article.coverImage) {
-      setOgTag('og:image', `${window.location.origin}${article.coverImage}`);
     }
 
     // JSON-LD Structured Data Schema (BlogPosting / Article)
