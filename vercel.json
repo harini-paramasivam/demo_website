@@ -50,6 +50,7 @@
     { "source": "/resources/insights", "destination": "/insights", "permanent": true },
     { "source": "/resources/case-studies", "destination": "/case-studies", "permanent": true },
     { "source": "/resources/case-studies/:slug", "destination": "/case-studies/:slug", "permanent": true },
-    { "source": "/faq", "destination": "/services", "permanent": true }
+    { "source": "/faq", "destination": "/services", "permanent": true },
+    { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true }
   ]
 }
