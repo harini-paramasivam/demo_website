@@ -3,7 +3,7 @@ import { PageHero } from '../components/ui.jsx';
 
 export default function NotFound() {
   return (
-    <PageHero title="Page not found">
+    <PageHero title="Page Not Found">
       <Link to="/" className="tlink">Return to the homepage</Link>
     </PageHero>
   );

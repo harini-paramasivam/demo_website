@@ -3,7 +3,7 @@ import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
-import { company } from './data/site.js';
+import { getSeoForPath, applySeoToDocument } from './data/seoMetadata.js';
 import Home from './pages/Home.jsx';
 import CompanyOverview from './pages/CompanyOverview.jsx';
 import OurTeam from './pages/OurTeam.jsx';
@@ -34,12 +34,8 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
     document.getElementById('main')?.focus({ preventScroll: true });
 
-    // Ensure canonical link tag matches current route for search crawlers
-    const canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (canonicalLink) {
-      const cleanPath = pathname === '/' ? '' : pathname;
-      canonicalLink.setAttribute('href', `https://www.velvorasolutions.com${cleanPath}`);
-    }
+    // Sync full SEO head metadata (title, description, robots, canonical, OG, Twitter) for every route
+    applySeoToDocument(getSeoForPath(pathname));
   }, [pathname]);
   return null;
 }
@@ -93,17 +89,21 @@ export default function App() {
           <Route path="/solutions/:slug" element={<SolutionsOverview />} />
           <Route path="/solutions-overview" element={<Navigate to="/solutions" replace />} />
           <Route path="/industries" element={<Navigate to="/solutions" replace />} />
+          <Route path="/industries/publishers" element={<Navigate to="/solutions/publishers" replace />} />
+          <Route path="/industries/education" element={<Navigate to="/solutions/universities" replace />} />
+          <Route path="/industries/enterprise" element={<Navigate to="/solutions/enterprises" replace />} />
+          <Route path="/industries/government" element={<Navigate to="/solutions/government" replace />} />
           <Route path="/industries/:slug" element={<SolutionsOverview />} />
           <Route path="/services/pdf-accessibility" element={<Navigate to="/services/digital-accessibility" replace />} />
           <Route path="/services/xml-services" element={<Navigate to="/services/xml" replace />} />
           <Route path="/training/pdf-accessibility-training" element={<Navigate to="/training/digital-accessibility-training" replace />} />
           <Route path="/services/:slug" element={<ServicePage />} />
-          <Route path="/resources/insights" element={<Insights />} />
+          <Route path="/resources/insights" element={<Navigate to="/insights" replace />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/resources/news-events" element={<ResourcePage type="news-events" />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
           <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
-          <Route path="/resources/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/resources/case-studies" element={<Navigate to="/case-studies" replace />} />
           <Route path="/resources/case-studies/:slug" element={<CaseStudyDetailPage />} />
           <Route path="/resources/client-testimonials" element={<ResourcePage type="client-testimonials" />} />
           <Route path="/blog" element={<BlogOverview />} />
@@ -112,6 +112,7 @@ export default function App() {
           <Route path="/faq" element={<Navigate to="/services" replace />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatement />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

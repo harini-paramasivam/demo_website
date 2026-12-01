@@ -87,17 +87,6 @@ export default function Home() {
 
   const currentSlide = transitionBannerContent[heroIdx] || transitionBannerContent[0];
 
-  useEffect(() => {
-    document.title = 'Velvora Solutions | ePublishing, XML, Accessibility, AI, Data, and Digital Marketing Services';
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Velvora Solutions delivers ePublishing, XML, digital accessibility, AI automation, website development, software development, data analytics, and digital marketing services for publishers, universities, enterprises, and government organizations worldwide.'
-      );
-    }
-  }, []);
-
   return (
     <>
       {/* 1. FUTURISTIC HERO BANNER (INSPIRED BY REFERENCE DESIGN) */}
@@ -147,7 +136,7 @@ export default function Home() {
               </div>
 
               {/* Bold Stacked Display Headline with 1st Word Static Blue & Last Word 7-Shade Rainbow */}
-              <h1 id="hero-title" className="hero-ref-headline" key={`head-${heroIdx}`}>
+              <p id="hero-title" className="hero-ref-headline" key={`head-${heroIdx}`}>
                 <span className="hero-ref-headline__prefix">{currentSlide.headlinePrefix}</span>
                 <span className="hero-ref-headline__accent">
                   {(() => {
@@ -166,7 +155,7 @@ export default function Home() {
                     );
                   })()}
                 </span>
-              </h1>
+              </p>
 
               {/* Supporting Editorial Description */}
               <p className="hero-ref-desc" key={`desc-${heroIdx}`}>
@@ -371,9 +360,9 @@ export default function Home() {
               <span className="badge-eyebrow">
                 <Icon name="Sparkles" size={16} /> Partner with Velvora
               </span>
-              <h2 id="intro-head" className="intro-card__title">
-                Your Content and Technology Partner, from Manuscript to Millions of Readers
-              </h2>
+              <h1 id="intro-head" className="intro-card__title">
+                Accessible, Intelligent Digital Solutions for Publishers, Education &amp; Enterprise
+              </h1>
             </div>
             <div className="intro-card__body">
               <p className="intro-card__text">

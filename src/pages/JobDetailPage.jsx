@@ -52,7 +52,6 @@ export default function JobDetailPage() {
 
   useEffect(() => {
     if (job) {
-      document.title = `${job.title} | Careers at Velvora Solutions`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [job, jobId]);

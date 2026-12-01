@@ -3,13 +3,6 @@ import { Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
 import { PageHero } from '../components/ui.jsx';
 
 export default function PrivacyPolicy() {
-  useEffect(() => {
-    document.title = 'Privacy Policy | Velvora Solutions';
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', 'How Velvora Solutions collects, protects, and handles your personal data in accordance with applicable laws.');
-    }
-  }, []);
   return (
     <>
       <PageHero eyebrow="Legal" title="Privacy Policy" crumbs={['Privacy Policy']}>

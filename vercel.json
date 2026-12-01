@@ -1,4 +1,6 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/index.html",
@@ -35,18 +37,19 @@
     { "source": "/partner-with-us", "destination": "/about/partner-with-us", "permanent": true },
     { "source": "/solutions-overview", "destination": "/solutions", "permanent": true },
     { "source": "/industries", "destination": "/solutions", "permanent": true },
+    { "source": "/industries/publishers", "destination": "/solutions/publishers", "permanent": true },
+    { "source": "/industries/education", "destination": "/solutions/universities", "permanent": true },
+    { "source": "/industries/enterprise", "destination": "/solutions/enterprises", "permanent": true },
+    { "source": "/industries/government", "destination": "/solutions/government", "permanent": true },
+    { "source": "/industries/:slug", "destination": "/solutions/:slug", "permanent": true },
     { "source": "/services/pdf-accessibility", "destination": "/services/digital-accessibility", "permanent": true },
     { "source": "/services/xml-services", "destination": "/services/xml", "permanent": true },
     { "source": "/training-and-internships", "destination": "/training", "permanent": true },
     { "source": "/services/accessibility-training-and-consulting", "destination": "/training", "permanent": true },
     { "source": "/training/pdf-accessibility-training", "destination": "/training/digital-accessibility-training", "permanent": true },
     { "source": "/resources/insights", "destination": "/insights", "permanent": true },
+    { "source": "/resources/case-studies", "destination": "/case-studies", "permanent": true },
+    { "source": "/resources/case-studies/:slug", "destination": "/case-studies/:slug", "permanent": true },
     { "source": "/faq", "destination": "/services", "permanent": true }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
-    }
   ]
 }

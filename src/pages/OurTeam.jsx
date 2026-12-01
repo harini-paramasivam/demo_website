@@ -67,10 +67,6 @@ const specialistMeta = {
 };
 
 export default function OurTeam() {
-  useEffect(() => {
-    document.title = 'Meet the People Behind Velvora | Velvora Solutions';
-  }, []);
-
   const leader = teamMembers[0]; // Iyshwariya Senthil – Founder / Managing Director
   const specialists = teamMembers.slice(1); // 6 employees – displayed without photographs
 

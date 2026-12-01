@@ -27,6 +27,7 @@ import {
   getRelatedTrainingPrograms,
   trainingPrograms 
 } from '../data/trainingData.js';
+import { getSeoForPath } from '../data/seoMetadata.js';
 import Icon from '../components/Icon.jsx';
 import { PageHero } from '../components/ui.jsx';
 import TrainingEnrollmentForm from '../components/TrainingEnrollmentForm.jsx';
@@ -132,9 +133,6 @@ export default function TrainingProgramPage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (program) {
-      document.title = `${program.title} | Velvora Solutions Academy`;
-    }
   }, [slug, program]);
 
   if (!program) {
@@ -158,7 +156,7 @@ export default function TrainingProgramPage() {
               </span>
             </>
           ) : (
-            program.title
+            getSeoForPath(`/training/${program.id}`)?.h1 || program.title
           )
         }
         crumbs={['Home', 'Training', program.id === 'internship-program' ? 'Internship Program' : program.title]}

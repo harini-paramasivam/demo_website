@@ -78,10 +78,6 @@ export default function Training() {
   const formSectionRef = useRef(null);
   const catalogSectionRef = useRef(null);
 
-  useEffect(() => {
-    document.title = 'Training Programs & Internships | Velvora Solutions Academy';
-  }, []);
-
   const scrollToForm = () => {
     if (formSectionRef.current) {
       formSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });

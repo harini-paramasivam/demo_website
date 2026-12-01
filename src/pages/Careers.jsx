@@ -261,7 +261,6 @@ export default function Careers() {
   const applySectionRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'Careers at Velvora Solutions | Build Skills. Create Impact. Shape the Future.';
     if (window.location.hash) {
       const hashId = window.location.hash.replace('#', '');
       setTimeout(() => {
@@ -433,7 +432,7 @@ export default function Careers() {
       {/* 1. HERO & BANNER QUOTE */}
       <PageHero
         eyebrow="Careers at Velvora Solutions"
-        title="Build Skills. Create Impact. Shape the Future."
+        title="Careers at Velvora Solutions"
         crumbs={['Home', 'Careers']}
       >
         <div className="career-banner-quote-card">
