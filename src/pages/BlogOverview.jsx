@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { 
   Search, 
   Clock, 
@@ -17,24 +17,30 @@ import {
   ChevronRight,
   PenTool
 } from 'lucide-react';
-import { blogArticles, blogCategories, getFeaturedArticle } from '../data/blogData.js';
+import { blogArticles, blogCategories, getCategoryCounts, getFeaturedArticle } from '../data/blogData.js';
 import { PageHero } from '../components/ui.jsx';
 
+const VALID_CATEGORY_IDS = new Set(blogCategories.map((c) => c.id));
+
 export default function BlogOverview() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const paramCategory = searchParams.get('category');
+  const initialCategory = paramCategory && VALID_CATEGORY_IDS.has(paramCategory) ? paramCategory : 'all';
+
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(24);
+
+  useEffect(() => {
+    const nextCat = paramCategory && VALID_CATEGORY_IDS.has(paramCategory) ? paramCategory : 'all';
+    setSelectedCategory(nextCat);
+    setVisibleCount(24);
+  }, [paramCategory]);
 
   const featured = useMemo(() => getFeaturedArticle(), []);
 
   // Category counts
-  const categoryCounts = useMemo(() => {
-    const counts = { all: blogArticles.length };
-    blogArticles.forEach((art) => {
-      counts[art.category] = (counts[art.category] || 0) + 1;
-    });
-    return counts;
-  }, []);
+  const categoryCounts = useMemo(() => getCategoryCounts(), []);
 
   // Filtered articles
   const filteredArticles = useMemo(() => {
@@ -60,12 +66,18 @@ export default function BlogOverview() {
   const handleCategoryChange = (catId) => {
     setSelectedCategory(catId);
     setVisibleCount(24);
+    if (catId === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ category: catId });
+    }
   };
 
   const handleClearFilters = () => {
     setSelectedCategory('all');
     setSearchQuery('');
     setVisibleCount(24);
+    setSearchParams({});
   };
 
   const hasActiveFilters = selectedCategory !== 'all' || searchQuery.trim().length > 0;

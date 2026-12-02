@@ -21,7 +21,7 @@ import {
   Cpu,
   Users
 } from 'lucide-react';
-import { getArticleBySlug, getRelatedArticles } from '../data/blogData.js';
+import { getArticleBySlug, getRelatedArticles, blogCategories, getCategoryCounts } from '../data/blogData.js';
 
 function getAuthorIcon(author = '', role = '') {
   const text = `${author} ${role}`.toLowerCase();
@@ -76,6 +76,12 @@ export default function BlogPost() {
   const article = useMemo(() => getArticleBySlug(slug), [slug]);
   const relatedArticles = useMemo(() => (article ? getRelatedArticles(article.slug, 3) : []), [article]);
   const AuthorIcon = useMemo(() => getAuthorIcon(article?.author, article?.authorRole), [article]);
+  const sidebarCategories = useMemo(() => {
+    const counts = getCategoryCounts();
+    return blogCategories
+      .filter((c) => c.id !== 'all')
+      .map((c) => ({ ...c, count: counts[c.id] || 0 }));
+  }, []);
 
   // Scroll to top on route change
   useEffect(() => {
@@ -649,24 +655,23 @@ export default function BlogPost() {
                 </div>
               )}
 
-              {/* 3. Author & Editorial Authority Badge */}
-              <div className="blog-sidebar-widget blog-author-widget">
-                <div className="blog-sidebar-widget-head">
-                  <ShieldCheck size={16} className="blog-widget-head-icon" aria-hidden="true" />
-                  <h4>Practice Authority</h4>
+              {/* 3. Blog Categories with Article Counts */}
+              <div className="blog-sidebar-widget blog-categories-widget">
+                <div className="blog-categories-head">
+                  <h4>Categories</h4>
                 </div>
-                <div className="blog-author-widget-body">
-                  <div className="blog-author-widget-avatar">
-                    <AuthorIcon size={22} className="blog-author-icon" />
-                  </div>
-                  <div>
-                    <h5 className="blog-author-widget-name">{article.author}</h5>
-                    <span className="blog-author-widget-role">{article.authorRole}</span>
-                  </div>
-                </div>
-                <p className="blog-author-widget-note">
-                  Peer-reviewed and certified by Velvora Solutions Technical Architecture Division for industry standards compliance.
-                </p>
+                <nav className="blog-categories-list" aria-label="Blog Categories">
+                  {sidebarCategories.map((cat) => (
+                    <Link
+                      key={cat.id}
+                      to={`/blog?category=${cat.id}`}
+                      className={`blog-categories-item${article.category === cat.id ? ' is-active' : ''}`}
+                    >
+                      <span className="blog-categories-name">{cat.label}</span>
+                      <span className="blog-categories-count">({cat.count})</span>
+                    </Link>
+                  ))}
+                </nav>
               </div>
 
               {/* 4. Recommended Reading / Related Technical Publications */}

@@ -1003,6 +1003,14 @@ export const blogArticles = [
   }
 ];
 
+export function getCategoryCounts() {
+  const counts = { all: blogArticles.length };
+  blogArticles.forEach((art) => {
+    counts[art.category] = (counts[art.category] || 0) + 1;
+  });
+  return counts;
+}
+
 export function getFeaturedArticle() {
   return blogArticles.find(a => a.featured) || blogArticles[0];
 }
