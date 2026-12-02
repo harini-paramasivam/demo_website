@@ -125,20 +125,9 @@ export default function BlogPost() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Structured Data & Keywords Injection (core head tags managed by seoMetadata)
+  // Structured Data Injection (core head tags & keywords managed by seoMetadata)
   useEffect(() => {
     if (!article) return;
-
-    // Meta Keywords
-    if (article.keywords && article.keywords.length > 0) {
-      let metaKeywordsTag = document.querySelector('meta[name="keywords"]');
-      if (!metaKeywordsTag) {
-        metaKeywordsTag = document.createElement('meta');
-        metaKeywordsTag.name = 'keywords';
-        document.head.appendChild(metaKeywordsTag);
-      }
-      metaKeywordsTag.setAttribute('content', article.keywords.join(', '));
-    }
 
     // JSON-LD Structured Data Schema (BlogPosting / Article)
     const schemaScriptId = 'article-json-ld';

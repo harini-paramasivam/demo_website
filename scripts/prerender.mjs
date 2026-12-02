@@ -45,6 +45,16 @@ function renderHtmlForSeo(seo) {
     `<meta name="description" content="${escAttr(seo.description)}" />`
   );
 
+  // Meta keywords (omit when null/empty, e.g., 404)
+  if (seo.keywords) {
+    html = html.replace(
+      /<meta name="keywords" content="[\s\S]*?"\s*\/?>/,
+      `<meta name="keywords" content="${escAttr(seo.keywords)}" />`
+    );
+  } else {
+    html = html.replace(/\s*<meta name="keywords" content="[\s\S]*?"\s*\/?>/, '');
+  }
+
   // Meta robots
   html = html.replace(
     /<meta name="robots" content="[\s\S]*?"\s*\/?>/,
