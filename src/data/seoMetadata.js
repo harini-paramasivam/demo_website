@@ -687,9 +687,13 @@ careersJobs.forEach((j) => {
 blogArticles.forEach((b) => {
   const route = `/blog/${b.slug}`;
   if (!ALL_ROUTES_SEO[route]) {
+    const rawBlogTitle = b.metaTitle || b.title;
+    const blogTitle = /\|\s*Velvora(\s+Solutions)?$/i.test(rawBlogTitle)
+      ? rawBlogTitle
+      : `${rawBlogTitle} | Velvora Solutions`;
     ALL_ROUTES_SEO[route] = makeStandardSeo({
       route,
-      title: `${b.metaTitle || b.title} | Velvora Solutions`,
+      title: blogTitle,
       description: b.metaDesc || b.summary,
       keywords: Array.isArray(b.keywords) && b.keywords.length ? b.keywords.join(', ') : `${b.title}, Velvora Solutions`,
       h1: b.title,
