@@ -590,6 +590,24 @@ export const ALL_ROUTES_SEO = {
   ...EXCEL_ROUTE_SEO,
 };
 
+const NEED_SOLUTION_DESCRIPTIONS = {
+  'back-catalogue': 'Convert legacy print and backlist catalogues with OCR, XML structuring, EPUB 3 conversion, and full PDF/EPUB accessibility remediation for global compliance.',
+  'xml-first': 'Adopt XML-first publishing workflows to turn manuscripts into structured JATS/BITS XML, multi-format outputs, enriched metadata, and accessible editions.',
+  'print-archive': 'Digitize physical archives through high-resolution scanning, OCR, XML structuring, metadata tagging, and searchable long-term digital preservation.',
+  'ai-workflows': 'Eliminate repetitive manual tasks with custom AI document processing, intelligent workflow discovery, human-in-the-loop QA, and scalable automation.',
+  'accessible-dashboards': 'Turn raw organizational data into clear, interactive BI dashboards and executive reports built with WCAG accessibility review and team training.',
+};
+
+const TRAINING_DESCRIPTIONS = {
+  'internship-program': 'Work directly on live production projects in Cuddalore, Chennai, or live online across ePublishing, AI/ML, Data Analytics, Accessibility, and Software Development.',
+  'epublishing-training': 'Learn XML-based publishing, content conversion, EPUB 3 architecture, and automated QA used by global publishing houses ready for Kindle and Apple Books.',
+  'ai-ml-training': 'Build practical capabilities in machine learning, feature engineering, deep learning, NLP, Computer Vision, and containerized production model deployment.',
+  'generative-ai-training': 'Master LLM APIs, prompt engineering, vector database embeddings, Retrieval-Augmented Generation (RAG), and multi-agent systems with LangChain and LlamaIndex.',
+  'data-analytics-bi-training': 'Master advanced SQL, star-schema data modeling, DAX calculations, Microsoft Power BI executive dashboards, and Python data storytelling.',
+  'software-development-training': 'Build scalable full-stack web applications with React.js, Node.js, TypeScript, Python, PostgreSQL database architecture, REST APIs, and cloud deployments.',
+  'digital-marketing-training': 'Gain practical mastery in technical SEO, Google Analytics 4 (GA4), Google and Meta paid performance advertising, content funnels, and conversion optimization.',
+};
+
 // Remaining services not overridden in Excel
 services.forEach((s) => {
   const route = `/services/${s.slug}`;
@@ -597,7 +615,7 @@ services.forEach((s) => {
     ALL_ROUTES_SEO[route] = makeStandardSeo({
       route,
       title: `${s.title} | Velvora Solutions`,
-      description: s.summary || `Specialized ${s.title} by Velvora Solutions delivering enterprise-grade quality and international standard compliance.`,
+      description: s.metaDesc || s.short,
       keywords: `${s.title}, Velvora Solutions`,
       h1: s.title,
       ogImageAlt: `${s.title} – Velvora Solutions`,
@@ -612,8 +630,8 @@ solutionsData.forEach((s) => {
     ALL_ROUTES_SEO[route] = makeStandardSeo({
       route,
       title: `${s.title} Solutions | Velvora Solutions`,
-      description: s.summary || `Targeted ${s.title} solutions engineered by Velvora Solutions to solve complex digital transformation and compliance workflows.`,
-      keywords: `${s.title} solutions, Velvora Solutions`,
+      description: NEED_SOLUTION_DESCRIPTIONS[s.slug] || `${s.title}: ${s.challenges[0]} and ${s.benefits[0]}.`,
+      keywords: `${s.title} workflow, Velvora Solutions`,
       h1: s.title,
       ogImageAlt: `${s.title} – Velvora Solutions`,
     });
@@ -627,8 +645,8 @@ trainingPrograms.forEach((t) => {
     ALL_ROUTES_SEO[route] = makeStandardSeo({
       route,
       title: `${t.title} | Velvora Solutions Training`,
-      description: t.description || `Comprehensive ${t.title} featuring live industry project mentorship and verified skill certification.`,
-      keywords: `${t.title}, Velvora Solutions training`,
+      description: TRAINING_DESCRIPTIONS[t.id] || t.lead,
+      keywords: `${t.title}, Velvora Academy`,
       h1: t.title,
       ogImageAlt: `${t.title} – Velvora Solutions`,
     });
