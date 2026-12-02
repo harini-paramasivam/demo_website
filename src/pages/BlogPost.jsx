@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { 
   Calendar, 
   Clock, 
@@ -21,7 +21,7 @@ import {
   Cpu,
   Users
 } from 'lucide-react';
-import { getArticleBySlug, getRelatedArticles, blogCategories, getCategoryCounts } from '../data/blogData.js';
+import { getArticleBySlug, getArticleByCategoryAndSlug, getBlogPath, getRelatedArticles, blogCategories, getCategoryCounts } from '../data/blogData.js';
 
 function getAuthorIcon(author = '', role = '') {
   const text = `${author} ${role}`.toLowerCase();
@@ -67,13 +67,17 @@ function formatInlineContent(str) {
 }
 
 export default function BlogPost() {
-  const { slug } = useParams();
+  const { category, slug } = useParams();
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSec, setActiveSec] = useState(0);
 
-  const article = useMemo(() => getArticleBySlug(slug), [slug]);
+  const article = useMemo(
+    () => (category ? getArticleByCategoryAndSlug(category, slug) : getArticleBySlug(slug)),
+    [category, slug]
+  );
+  const fallbackArticle = useMemo(() => (!article && slug ? getArticleBySlug(slug) : null), [article, slug]);
   const relatedArticles = useMemo(() => (article ? getRelatedArticles(article.slug, 3) : []), [article]);
   const AuthorIcon = useMemo(() => getAuthorIcon(article?.author, article?.authorRole), [article]);
   const sidebarCategories = useMemo(() => {
@@ -167,7 +171,7 @@ export default function BlogPost() {
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': window.location.href
+        '@id': `https://www.velvorasolutions.com${getBlogPath(article)}`
       },
       keywords: (article.keywords || []).join(', ')
     };
@@ -186,6 +190,10 @@ export default function BlogPost() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2400);
   };
+
+  if (!article && fallbackArticle) {
+    return <Navigate to={getBlogPath(fallbackArticle)} replace />;
+  }
 
   if (!article) {
     return (
@@ -683,7 +691,7 @@ export default function BlogPost() {
                   </div>
                   <div className="blog-sidebar-related-list">
                     {relatedArticles.map((rel) => (
-                      <Link key={rel.id} to={`/blog/${rel.slug}`} className="blog-sidebar-rel-card">
+                      <Link key={rel.id} to={getBlogPath(rel)} className="blog-sidebar-rel-card">
                         <div className="blog-sidebar-rel-thumb">
                           <img src={rel.coverImage} alt="" loading="lazy" />
                         </div>
@@ -755,7 +763,7 @@ export default function BlogPost() {
               {relatedArticles.map((rel) => (
                 <article key={rel.id} className="blog-card-pro">
                   <div className="blog-card-media">
-                    <Link to={`/blog/${rel.slug}`} tabIndex="-1" aria-hidden="true">
+                    <Link to={getBlogPath(rel)} tabIndex="-1" aria-hidden="true">
                       <img
                         src={rel.coverImage}
                         alt=""
@@ -779,13 +787,13 @@ export default function BlogPost() {
                     </div>
 
                     <h3 className="blog-card-title">
-                      <Link to={`/blog/${rel.slug}`}>{rel.title}</Link>
+                      <Link to={getBlogPath(rel)}>{rel.title}</Link>
                     </h3>
 
                     <p className="blog-card-summary">{rel.summary}</p>
 
                     <div className="blog-card-footer">
-                      <Link to={`/blog/${rel.slug}`} className="blog-card-link">
+                      <Link to={getBlogPath(rel)} className="blog-card-link">
                         <span>Read Article</span>
                         <ArrowRight size={15} aria-hidden="true" />
                       </Link>

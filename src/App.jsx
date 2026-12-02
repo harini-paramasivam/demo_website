@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate, useParams } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import { getSeoForPath, applySeoToDocument } from './data/seoMetadata.js';
+import { blogCategories, getArticleBySlug, getBlogPath } from './data/blogData.js';
 import Home from './pages/Home.jsx';
 import CompanyOverview from './pages/CompanyOverview.jsx';
 import OurTeam from './pages/OurTeam.jsx';
@@ -38,6 +39,18 @@ function ScrollToTop() {
     applySeoToDocument(getSeoForPath(pathname));
   }, [pathname]);
   return null;
+}
+
+function LegacyBlogHandler() {
+  const { slug } = useParams();
+  if (blogCategories.some((c) => c.id !== 'all' && c.id === slug)) {
+    return <Navigate to={`/blog?category=${slug}`} replace />;
+  }
+  const article = getArticleBySlug(slug);
+  if (article) {
+    return <Navigate to={getBlogPath(article)} replace />;
+  }
+  return <NotFound />;
 }
 
 export default function App() {
@@ -107,7 +120,8 @@ export default function App() {
           <Route path="/resources/case-studies/:slug" element={<CaseStudyDetailPage />} />
           <Route path="/resources/client-testimonials" element={<ResourcePage type="client-testimonials" />} />
           <Route path="/blog" element={<BlogOverview />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/blog/:category/:slug" element={<BlogPost />} />
+          <Route path="/blog/:slug" element={<LegacyBlogHandler />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/faq" element={<Navigate to="/services" replace />} />
           <Route path="/accessibility-statement" element={<AccessibilityStatement />} />

@@ -17,7 +17,7 @@ import {
   ChevronRight,
   PenTool
 } from 'lucide-react';
-import { blogArticles, blogCategories, getCategoryCounts, getFeaturedArticle } from '../data/blogData.js';
+import { blogArticles, blogCategories, getBlogPath, getCategoryCounts, getFeaturedArticle } from '../data/blogData.js';
 import { PageHero } from '../components/ui.jsx';
 
 const VALID_CATEGORY_IDS = new Set(blogCategories.map((c) => c.id));
@@ -124,7 +124,7 @@ export default function BlogOverview() {
                 </div>
 
                 <h2 className="blog-featured-title">
-                  <Link to={`/blog/${featured.slug}`}>{featured.title}</Link>
+                  <Link to={getBlogPath(featured)}>{featured.title}</Link>
                 </h2>
 
                 <p className="blog-featured-summary">{featured.summary}</p>
@@ -144,7 +144,7 @@ export default function BlogOverview() {
                 )}
 
                 <div className="blog-featured-footer">
-                  <Link to={`/blog/${featured.slug}`} className="btn btn--orange">
+                  <Link to={getBlogPath(featured)} className="btn btn--orange">
                     Read Full Article <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                   <span className="blog-author-tag">
@@ -247,7 +247,7 @@ export default function BlogOverview() {
               {displayedArticles.map((article) => (
                 <article key={article.id} className="blog-card-pro">
                   <div className="blog-card-media">
-                    <Link to={`/blog/${article.slug}`} tabIndex="-1" aria-hidden="true">
+                    <Link to={getBlogPath(article)} tabIndex="-1" aria-hidden="true">
                       <img
                         src={article.coverImage}
                         alt=""
@@ -272,7 +272,7 @@ export default function BlogOverview() {
                     </div>
 
                     <h3 className="blog-card-title">
-                      <Link to={`/blog/${article.slug}`}>{article.title}</Link>
+                      <Link to={getBlogPath(article)}>{article.title}</Link>
                     </h3>
 
                     <p className="blog-card-summary">{article.summary}</p>
@@ -286,7 +286,7 @@ export default function BlogOverview() {
                     )}
 
                     <div className="blog-card-footer">
-                      <Link to={`/blog/${article.slug}`} className="blog-card-link">
+                      <Link to={getBlogPath(article)} className="blog-card-link">
                         <span>Read Full Guide</span>
                         <ArrowRight size={15} aria-hidden="true" />
                       </Link>

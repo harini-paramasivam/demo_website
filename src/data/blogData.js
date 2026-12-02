@@ -17,7 +17,7 @@ export const blogArticles = [
   // =========================================================================
   {
     id: 'evolution-of-digital-publishing-print-to-digital',
-    slug: 'evolution-of-digital-publishing-print-to-digital',
+    slug: 'the-evolution-of-digital-publishing-from-print-to-digital-ecosystems',
     title: 'The Evolution of Digital Publishing: From Print to Digital Ecosystems',
     category: 'digital-publishing',
     categoryLabel: 'Digital Publishing & ePublishing',
@@ -67,7 +67,7 @@ export const blogArticles = [
   },
   {
     id: 'why-xml-workflows-matter-modern-epublishing',
-    slug: 'why-xml-workflows-matter-modern-epublishing',
+    slug: 'why-xml-workflows-matter-in-modern-epublishing',
     title: 'Why XML Workflows Matter in Modern ePublishing',
     category: 'digital-publishing',
     categoryLabel: 'Digital Publishing & ePublishing',
@@ -116,7 +116,7 @@ export const blogArticles = [
   },
   {
     id: 'epub-3-future-accessible-digital-publications',
-    slug: 'epub-3-future-accessible-digital-publications',
+    slug: 'epub-3-0-the-future-of-accessible-digital-publications',
     title: 'EPUB 3.0: The Future of Accessible Digital Publications',
     category: 'digital-publishing',
     categoryLabel: 'Digital Publishing & ePublishing',
@@ -161,7 +161,7 @@ export const blogArticles = [
   },
   {
     id: 'common-challenges-in-ebook-production',
-    slug: 'common-challenges-in-ebook-production',
+    slug: 'common-challenges-in-ebook-production-and-how-to-overcome-them',
     title: 'Common Challenges in eBook Production and How to Overcome Them',
     category: 'digital-publishing',
     categoryLabel: 'Digital Publishing & ePublishing',
@@ -210,7 +210,7 @@ export const blogArticles = [
   // =========================================================================
   {
     id: 'understanding-wcag-2-2-practical-guide-for-businesses',
-    slug: 'understanding-wcag-2-2-practical-guide-for-businesses',
+    slug: 'understanding-wcag-2-2-a-practical-guide-for-businesses',
     title: 'Understanding WCAG 2.2: A Practical Guide for Businesses',
     category: 'digital-accessibility',
     categoryLabel: 'Digital Accessibility',
@@ -259,7 +259,7 @@ export const blogArticles = [
   },
   {
     id: 'pdf-ua-compliance-why-accessible-pdfs-matter',
-    slug: 'pdf-ua-compliance-why-accessible-pdfs-matter',
+    slug: 'pdf-ua-compliance-why-accessible-pdfs-matter-for-enterprises',
     title: 'PDF/UA Compliance: Why Accessible PDFs Matter for Enterprises',
     category: 'digital-accessibility',
     categoryLabel: 'Digital Accessibility',
@@ -353,7 +353,7 @@ export const blogArticles = [
   },
   {
     id: 'common-pdf-accessibility-errors-how-to-fix-them',
-    slug: 'common-pdf-accessibility-errors-how-to-fix-them',
+    slug: 'common-pdf-accessibility-errors-and-how-to-fix-them',
     title: 'Common PDF Accessibility Errors and How to Fix Them',
     category: 'digital-accessibility',
     categoryLabel: 'Digital Accessibility',
@@ -402,7 +402,7 @@ export const blogArticles = [
   },
   {
     id: 'why-document-accessibility-essential-inclusive-communication',
-    slug: 'why-document-accessibility-essential-inclusive-communication',
+    slug: 'why-document-accessibility-is-essential-for-inclusive-communication',
     title: 'Why Document Accessibility Is Essential for Inclusive Communication',
     category: 'digital-accessibility',
     categoryLabel: 'Digital Accessibility',
@@ -451,7 +451,7 @@ export const blogArticles = [
   // =========================================================================
   {
     id: 'tagged-pdfs-explained-structure-semantics-accessibility',
-    slug: 'tagged-pdfs-explained-structure-semantics-accessibility',
+    slug: 'tagged-pdfs-explained-structure-semantics-and-accessibility',
     title: 'Tagged PDFs Explained: Structure, Semantics, and Accessibility',
     category: 'pdf-remediation',
     categoryLabel: 'PDF Accessibility & Remediation',
@@ -500,7 +500,7 @@ export const blogArticles = [
   },
   {
     id: 'how-to-make-scanned-pdfs-accessible',
-    slug: 'how-to-make-scanned-pdfs-accessible',
+    slug: 'how-to-make-scanned-pdfs-accessible-ocr-to-pdf-ua-conformance',
     title: 'How to Make Scanned PDFs Accessible: OCR to PDF/UA Conformance',
     category: 'pdf-remediation',
     categoryLabel: 'PDF Accessibility & Remediation',
@@ -545,7 +545,7 @@ export const blogArticles = [
   },
   {
     id: 'importance-of-proper-reading-order-in-pdf-documents',
-    slug: 'importance-of-proper-reading-order-in-pdf-documents',
+    slug: 'the-importance-of-proper-reading-order-in-pdf-documents',
     title: 'The Importance of Proper Reading Order in PDF Documents',
     category: 'pdf-remediation',
     categoryLabel: 'PDF Accessibility & Remediation',
@@ -590,7 +590,7 @@ export const blogArticles = [
   },
   {
     id: 'manual-vs-automated-pdf-accessibility-testing',
-    slug: 'manual-vs-automated-pdf-accessibility-testing',
+    slug: 'manual-vs-automated-pdf-accessibility-testing-why-you-need-both',
     title: 'Manual vs Automated PDF Accessibility Testing: Why You Need Both',
     category: 'pdf-remediation',
     categoryLabel: 'PDF Accessibility & Remediation',
@@ -684,7 +684,7 @@ export const blogArticles = [
   },
   {
     id: 'practical-applications-of-ai-automation-business-operations',
-    slug: 'practical-applications-of-ai-automation-business-operations',
+    slug: 'practical-applications-of-ai-automation-in-business-operations',
     title: 'Practical Applications of AI Automation in Business Operations',
     category: 'ai-automation',
     categoryLabel: 'AI & Automation',
@@ -729,7 +729,7 @@ export const blogArticles = [
   },
   {
     id: 'ai-powered-document-processing-opportunities-challenges',
-    slug: 'ai-powered-document-processing-opportunities-challenges',
+    slug: 'ai-powered-document-processing-opportunities-and-challenges',
     title: 'AI-Powered Document Processing: Opportunities and Challenges',
     category: 'ai-automation',
     categoryLabel: 'AI & Automation',
@@ -868,7 +868,7 @@ export const blogArticles = [
   },
   {
     id: 'quality-assurance-in-digital-publishing',
-    slug: 'quality-assurance-in-digital-publishing',
+    slug: 'the-importance-of-quality-assurance-in-digital-publishing',
     title: 'The Importance of Quality Assurance in Digital Publishing',
     category: 'technology-insights',
     categoryLabel: 'Technology & Strategy',
@@ -958,7 +958,7 @@ export const blogArticles = [
   },
   {
     id: 'future-of-inclusive-digital-experiences',
-    slug: 'future-of-inclusive-digital-experiences',
+    slug: 'the-future-of-inclusive-digital-experiences',
     title: 'The Future of Inclusive Digital Experiences',
     category: 'technology-insights',
     categoryLabel: 'Technology & Strategy',
@@ -1013,6 +1013,26 @@ export function getCategoryCounts() {
 
 export function getFeaturedArticle() {
   return blogArticles.find(a => a.featured) || blogArticles[0];
+}
+
+export function slugifyBlogTitle(title = '') {
+  return String(title)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function getBlogPath(articleOrSlug) {
+  const art = typeof articleOrSlug === 'string'
+    ? getArticleBySlug(articleOrSlug)
+    : articleOrSlug;
+  if (!art) return '/blog';
+  return `/blog/${art.category}/${art.slug}`;
+}
+
+export function getArticleByCategoryAndSlug(category, slug) {
+  if (!category || !slug) return null;
+  return blogArticles.find((a) => a.category === category && (a.slug === slug || a.id === slug)) || null;
 }
 
 export function getArticleBySlug(slug) {

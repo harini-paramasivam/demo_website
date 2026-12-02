@@ -31,26 +31,240 @@
     }
   ],
   "redirects": [
-    { "source": "/about", "destination": "/about/company-overview", "permanent": true },
-    { "source": "/about/careers", "destination": "/careers", "permanent": true },
-    { "source": "/partner", "destination": "/about/partner-with-us", "permanent": true },
-    { "source": "/partner-with-us", "destination": "/about/partner-with-us", "permanent": true },
-    { "source": "/solutions-overview", "destination": "/solutions", "permanent": true },
-    { "source": "/industries", "destination": "/solutions", "permanent": true },
-    { "source": "/industries/publishers", "destination": "/solutions/publishers", "permanent": true },
-    { "source": "/industries/education", "destination": "/solutions/universities", "permanent": true },
-    { "source": "/industries/enterprise", "destination": "/solutions/enterprises", "permanent": true },
-    { "source": "/industries/government", "destination": "/solutions/government", "permanent": true },
-    { "source": "/industries/:slug", "destination": "/solutions/:slug", "permanent": true },
-    { "source": "/services/pdf-accessibility", "destination": "/services/digital-accessibility", "permanent": true },
-    { "source": "/services/xml-services", "destination": "/services/xml", "permanent": true },
-    { "source": "/training-and-internships", "destination": "/training", "permanent": true },
-    { "source": "/services/accessibility-training-and-consulting", "destination": "/training", "permanent": true },
-    { "source": "/training/pdf-accessibility-training", "destination": "/training/digital-accessibility-training", "permanent": true },
-    { "source": "/resources/insights", "destination": "/insights", "permanent": true },
-    { "source": "/resources/case-studies", "destination": "/case-studies", "permanent": true },
-    { "source": "/resources/case-studies/:slug", "destination": "/case-studies/:slug", "permanent": true },
-    { "source": "/faq", "destination": "/services", "permanent": true },
-    { "source": "/privacy-policy.html", "destination": "/privacy-policy", "permanent": true }
+    {
+      "source": "/about",
+      "destination": "/about/company-overview",
+      "permanent": true
+    },
+    {
+      "source": "/about/careers",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/partner",
+      "destination": "/about/partner-with-us",
+      "permanent": true
+    },
+    {
+      "source": "/partner-with-us",
+      "destination": "/about/partner-with-us",
+      "permanent": true
+    },
+    {
+      "source": "/solutions-overview",
+      "destination": "/solutions",
+      "permanent": true
+    },
+    {
+      "source": "/industries",
+      "destination": "/solutions",
+      "permanent": true
+    },
+    {
+      "source": "/industries/publishers",
+      "destination": "/solutions/publishers",
+      "permanent": true
+    },
+    {
+      "source": "/industries/education",
+      "destination": "/solutions/universities",
+      "permanent": true
+    },
+    {
+      "source": "/industries/enterprise",
+      "destination": "/solutions/enterprises",
+      "permanent": true
+    },
+    {
+      "source": "/industries/government",
+      "destination": "/solutions/government",
+      "permanent": true
+    },
+    {
+      "source": "/industries/:slug",
+      "destination": "/solutions/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/services/pdf-accessibility",
+      "destination": "/services/digital-accessibility",
+      "permanent": true
+    },
+    {
+      "source": "/services/xml-services",
+      "destination": "/services/xml",
+      "permanent": true
+    },
+    {
+      "source": "/training-and-internships",
+      "destination": "/training",
+      "permanent": true
+    },
+    {
+      "source": "/services/accessibility-training-and-consulting",
+      "destination": "/training",
+      "permanent": true
+    },
+    {
+      "source": "/training/pdf-accessibility-training",
+      "destination": "/training/digital-accessibility-training",
+      "permanent": true
+    },
+    {
+      "source": "/resources/insights",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/resources/case-studies",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/resources/case-studies/:slug",
+      "destination": "/case-studies/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/blog/evolution-of-digital-publishing-print-to-digital",
+      "destination": "/blog/digital-publishing/the-evolution-of-digital-publishing-from-print-to-digital-ecosystems",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-xml-workflows-matter-modern-epublishing",
+      "destination": "/blog/digital-publishing/why-xml-workflows-matter-in-modern-epublishing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/epub-3-future-accessible-digital-publications",
+      "destination": "/blog/digital-publishing/epub-3-0-the-future-of-accessible-digital-publications",
+      "permanent": true
+    },
+    {
+      "source": "/blog/common-challenges-in-ebook-production",
+      "destination": "/blog/digital-publishing/common-challenges-in-ebook-production-and-how-to-overcome-them",
+      "permanent": true
+    },
+    {
+      "source": "/blog/understanding-wcag-2-2-practical-guide-for-businesses",
+      "destination": "/blog/digital-accessibility/understanding-wcag-2-2-a-practical-guide-for-businesses",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pdf-ua-compliance-why-accessible-pdfs-matter",
+      "destination": "/blog/digital-accessibility/pdf-ua-compliance-why-accessible-pdfs-matter-for-enterprises",
+      "permanent": true
+    },
+    {
+      "source": "/blog/section-508-compliance-what-organizations-need-to-know",
+      "destination": "/blog/digital-accessibility/section-508-compliance-what-organizations-need-to-know",
+      "permanent": true
+    },
+    {
+      "source": "/blog/common-pdf-accessibility-errors-how-to-fix-them",
+      "destination": "/blog/digital-accessibility/common-pdf-accessibility-errors-and-how-to-fix-them",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-document-accessibility-essential-inclusive-communication",
+      "destination": "/blog/digital-accessibility/why-document-accessibility-is-essential-for-inclusive-communication",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tagged-pdfs-explained-structure-semantics-accessibility",
+      "destination": "/blog/pdf-remediation/tagged-pdfs-explained-structure-semantics-and-accessibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-make-scanned-pdfs-accessible",
+      "destination": "/blog/pdf-remediation/how-to-make-scanned-pdfs-accessible-ocr-to-pdf-ua-conformance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/importance-of-proper-reading-order-in-pdf-documents",
+      "destination": "/blog/pdf-remediation/the-importance-of-proper-reading-order-in-pdf-documents",
+      "permanent": true
+    },
+    {
+      "source": "/blog/manual-vs-automated-pdf-accessibility-testing",
+      "destination": "/blog/pdf-remediation/manual-vs-automated-pdf-accessibility-testing-why-you-need-both",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-ai-is-transforming-digital-publishing-workflows",
+      "destination": "/blog/ai-automation/how-ai-is-transforming-digital-publishing-workflows",
+      "permanent": true
+    },
+    {
+      "source": "/blog/practical-applications-of-ai-automation-business-operations",
+      "destination": "/blog/ai-automation/practical-applications-of-ai-automation-in-business-operations",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-powered-document-processing-opportunities-challenges",
+      "destination": "/blog/ai-automation/ai-powered-document-processing-opportunities-and-challenges",
+      "permanent": true
+    },
+    {
+      "source": "/blog/human-expertise-vs-ai-in-accessibility-remediation",
+      "destination": "/blog/ai-automation/human-expertise-vs-ai-in-accessibility-remediation",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-digital-transformation-improves-business-efficiency",
+      "destination": "/blog/technology-insights/how-digital-transformation-improves-business-efficiency",
+      "permanent": true
+    },
+    {
+      "source": "/blog/quality-assurance-in-digital-publishing",
+      "destination": "/blog/technology-insights/the-importance-of-quality-assurance-in-digital-publishing",
+      "permanent": true
+    },
+    {
+      "source": "/blog/choosing-the-right-accessibility-strategy-for-your-organization",
+      "destination": "/blog/technology-insights/choosing-the-right-accessibility-strategy-for-your-organization",
+      "permanent": true
+    },
+    {
+      "source": "/blog/future-of-inclusive-digital-experiences",
+      "destination": "/blog/technology-insights/the-future-of-inclusive-digital-experiences",
+      "permanent": true
+    },
+    {
+      "source": "/blog/digital-publishing",
+      "destination": "/blog?category=digital-publishing",
+      "permanent": false
+    },
+    {
+      "source": "/blog/digital-accessibility",
+      "destination": "/blog?category=digital-accessibility",
+      "permanent": false
+    },
+    {
+      "source": "/blog/pdf-remediation",
+      "destination": "/blog?category=pdf-remediation",
+      "permanent": false
+    },
+    {
+      "source": "/blog/ai-automation",
+      "destination": "/blog?category=ai-automation",
+      "permanent": false
+    },
+    {
+      "source": "/blog/technology-insights",
+      "destination": "/blog?category=technology-insights",
+      "permanent": false
+    }
   ]
 }

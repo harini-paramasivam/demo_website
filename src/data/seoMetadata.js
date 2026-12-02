@@ -2,7 +2,7 @@ import { services, solutionsData } from './site.js';
 import { careersJobs } from './careersData.js';
 import { caseStudies } from './caseStudiesData.js';
 import { trainingPrograms } from './trainingData.js';
-import { blogArticles } from './blogData.js';
+import { blogArticles, getBlogPath } from './blogData.js';
 
 export const BASE_URL = 'https://www.velvorasolutions.com';
 
@@ -685,7 +685,7 @@ careersJobs.forEach((j) => {
 
 // Blog articles
 blogArticles.forEach((b) => {
-  const route = `/blog/${b.slug}`;
+  const route = getBlogPath(b);
   if (!ALL_ROUTES_SEO[route]) {
     const rawBlogTitle = b.metaTitle || b.title;
     const blogTitle = /\|\s*Velvora(\s+Solutions)?$/i.test(rawBlogTitle)
@@ -698,6 +698,7 @@ blogArticles.forEach((b) => {
       keywords: Array.isArray(b.keywords) && b.keywords.length ? b.keywords.join(', ') : `${b.title}, Velvora Solutions`,
       h1: b.title,
       ogType: 'article',
+      ogImage: `${BASE_URL}/og/blog-${b.id}.jpg`,
       ogImageAlt: `${b.title} – Velvora Solutions`,
     });
   }
