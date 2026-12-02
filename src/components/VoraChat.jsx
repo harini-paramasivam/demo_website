@@ -71,12 +71,29 @@ export default function VoraChat() {
       clean = clean.replace(/^[•\-]\s*/, '');
     }
 
-    // Split on **bold** and [title](url)
-    const tokenRegex = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
+    // Split on **[title](url)**, [title](url), and **bold**
+    const tokenRegex = /(\*\*\[[^\]]+\]\([^)]+\)\*\*|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
     const parts = clean.split(tokenRegex);
 
     const nodes = parts.map((part, idx) => {
       if (!part) return null;
+      const boldLinkMatch = part.match(/^\*\*\[([^\]]+)\]\(([^)]+)\)\*\*$/);
+      if (boldLinkMatch) {
+        const title = boldLinkMatch[1];
+        const url = boldLinkMatch[2];
+        if (url.startsWith('/')) {
+          return (
+            <Link key={idx} to={url} onClick={() => setIsOpen(false)} className="vora-inline-link">
+              <strong>{title}</strong>
+            </Link>
+          );
+        }
+        return (
+          <a key={idx} href={url} target="_blank" rel="noopener noreferrer" className="vora-inline-link">
+            <strong>{title}</strong>
+          </a>
+        );
+      }
       if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
         return <strong key={idx} className="vora-text-bold">{part.slice(2, -2)}</strong>;
       }

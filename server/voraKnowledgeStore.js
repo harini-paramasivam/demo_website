@@ -959,7 +959,7 @@ class VoraKnowledgeStore {
                "4. **AI and Automation Services:** Intelligent Document Processing (IDP), cognitive NLP taxonomy tagging, automated reading order detection, and human-in-the-loop validation.\n" +
                "5. **Software & Web Development:** Enterprise full-stack React and Node/Python applications, cloud microservices, and accessible user interfaces.\n" +
                "6. **Data Analytics & Digital Marketing:** Executive Power BI dashboards, ETL pipelines, technical SEO, and omnichannel growth marketing.\n\n" +
-               "Combine services in one project or choose only what you need. Visit our **[Services Catalog](/services)** for detailed specifications.",
+               "Combine services in one project or choose only what you need. Visit our services for detailed specifications.",
         sources: [
           { title: 'Complete Services Catalog', url: '/services' },
           { title: 'Industry Solutions', url: '/solutions' },
