@@ -23,7 +23,7 @@ export const company = {
   founderLinkedin: 'https://www.linkedin.com/in/iyshwariya-senthil-bb7707287/',
   linkedinCompany: 'https://www.linkedin.com/company/118444302/',
   instagram: 'https://www.instagram.com/velvora_solutions?srtk=MWh0OHlvNmhlaXZwdg==',
-  facebook: 'https://www.facebook.com/share/18faJ9mXpG/',
+  facebook: 'https://www.facebook.com/velvorasolutions/',
   youtube: 'https://www.youtube.com/@VelvoraSolutions',
   aboutLine: 'Velvora Solutions: ePublishing, XML, and Digital Accessibility Services.',
   description:
