@@ -135,56 +135,6 @@ export default function BlogPost() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Structured Data Injection (core head tags & keywords managed by seoMetadata)
-  useEffect(() => {
-    if (!article) return;
-
-    // JSON-LD Structured Data Schema (BlogPosting / Article)
-    const schemaScriptId = 'article-json-ld';
-    let scriptTag = document.getElementById(schemaScriptId);
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = schemaScriptId;
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-
-    const schemaData = {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: article.title,
-      description: article.summary,
-      datePublished: article.publishedDate,
-      dateModified: article.publishedDate,
-      author: {
-        '@type': 'Organization',
-        name: 'Velvora Solutions',
-        url: 'https://velvorasolutions.com'
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: 'Velvora Solutions',
-        logo: {
-          '@type': 'ImageObject',
-          url: 'https://velvorasolutions.com/logo.png'
-        }
-      },
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': `https://www.velvorasolutions.com${getBlogPath(article)}`
-      },
-      keywords: (article.keywords || []).join(', ')
-    };
-
-    scriptTag.text = JSON.stringify(schemaData);
-
-    return () => {
-      // Clean up script on unmount
-      const existing = document.getElementById(schemaScriptId);
-      if (existing) existing.remove();
-    };
-  }, [article]);
-
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
     setCopied(true);
@@ -218,7 +168,7 @@ export default function BlogPost() {
   const encodedTitle = encodeURIComponent(article.title);
 
   return (
-    <article className="blog-post-page" itemScope itemType="https://schema.org/BlogPosting">
+    <article className="blog-post-page">
       {/* 1. TOP READING PROGRESS BAR */}
       <div 
         className="blog-reading-progress" 
@@ -412,7 +362,7 @@ export default function BlogPost() {
           </div>
 
           {/* Main Article Title */}
-          <h1 className="blog-post-h1 phero-title-glow" itemProp="headline">
+          <h1 className="blog-post-h1 phero-title-glow">
             {article.title}
           </h1>
 
@@ -429,7 +379,7 @@ export default function BlogPost() {
               <AuthorIcon size={20} className="blog-author-icon" aria-hidden="true" />
             </div>
             <div className="blog-author-details">
-              <span className="blog-author-name" itemProp="author">{article.author}</span>
+              <span className="blog-author-name">{article.author}</span>
               <span className="blog-author-role">{article.authorRole} · Velvora Solutions</span>
             </div>
           </div>
@@ -477,7 +427,7 @@ export default function BlogPost() {
               )}
 
               {/* Rich Prose Content */}
-              <div className="blog-prose" itemProp="articleBody">
+              <div className="blog-prose">
                 {article.content.map((sec, idx) => (
                   <section key={idx} id={`blog-sec-${idx}`} className="blog-prose-section">
                     <h2 className="blog-prose-h2">{sec.heading}</h2>

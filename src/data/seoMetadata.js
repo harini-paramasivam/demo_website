@@ -3,6 +3,7 @@ import { careersJobs } from './careersData.js';
 import { caseStudies } from './caseStudiesData.js';
 import { trainingPrograms } from './trainingData.js';
 import { blogArticles, getBlogPath } from './blogData.js';
+import { getSchemaGraphForPath } from './schemaGraph.js';
 
 export const BASE_URL = 'https://www.velvorasolutions.com';
 
@@ -712,7 +713,7 @@ export function getSeoForPath(pathname) {
   return ALL_ROUTES_SEO['/404'];
 }
 
-export function applySeoToDocument(seo) {
+export function applySeoToDocument(seo, pathname) {
   if (typeof document === 'undefined' || !seo) return;
 
   document.title = seo.title;
@@ -761,4 +762,19 @@ export function applySeoToDocument(seo) {
   setMeta('name', 'twitter:title', seo.twitterTitle || seo.title);
   setMeta('name', 'twitter:description', seo.twitterDescription || seo.description);
   setMeta('name', 'twitter:image', seo.twitterImage || seo.ogImage);
+
+  // Sync unified per-route JSON-LD @graph
+  const resolvedPath =
+    pathname ||
+    (seo.canonical ? new URL(seo.canonical).pathname : window.location.pathname) ||
+    '/404';
+  const graph = getSchemaGraphForPath(resolvedPath, seo);
+  let schemaEl = document.head.querySelector('#velvora-schema-graph');
+  if (!schemaEl) {
+    schemaEl = document.createElement('script');
+    schemaEl.id = 'velvora-schema-graph';
+    schemaEl.type = 'application/ld+json';
+    document.head.appendChild(schemaEl);
+  }
+  schemaEl.textContent = JSON.stringify(graph);
 }

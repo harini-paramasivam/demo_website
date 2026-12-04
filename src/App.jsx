@@ -35,8 +35,8 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
     document.getElementById('main')?.focus({ preventScroll: true });
 
-    // Sync full SEO head metadata (title, description, robots, canonical, OG, Twitter) for every route
-    applySeoToDocument(getSeoForPath(pathname));
+    // Sync full SEO head metadata & Schema.org JSON-LD @graph for every route
+    applySeoToDocument(getSeoForPath(pathname), pathname);
   }, [pathname]);
   return null;
 }

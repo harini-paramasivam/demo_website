@@ -18,6 +18,9 @@ const templateHtml = fs.readFileSync(templatePath, 'utf8');
 const { ALL_ROUTES_SEO } = await import(
   `file:///${projectRoot.replace(/\\/g, '/')}/src/data/seoMetadata.js`
 );
+const { getSchemaGraphForPath } = await import(
+  `file:///${projectRoot.replace(/\\/g, '/')}/src/data/schemaGraph.js`
+);
 
 function escAttr(str = '') {
   return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -30,7 +33,7 @@ function escHtml(str = '') {
     .replace(/>/g, '&gt;');
 }
 
-function renderHtmlForSeo(seo) {
+function renderHtmlForSeo(route, seo) {
   let html = templateHtml;
 
   // Title
@@ -123,6 +126,13 @@ function renderHtmlForSeo(seo) {
     `<meta name="twitter:image" content="${escAttr(seo.twitterImage)}" />`
   );
 
+  // Unified page-specific JSON-LD @graph
+  const schemaJson = JSON.stringify(getSchemaGraphForPath(route, seo)).replace(/<\/script>/gi, '<\\/script>');
+  html = html.replace(
+    /<script id="velvora-schema-graph" type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script id="velvora-schema-graph" type="application/ld+json">${schemaJson}</script>`
+  );
+
   // Semantic initial H1 & description shell inside #root for raw HTML crawlers
   // React 18 createRoot().render() replaces #root contents cleanly on mount.
   const initialShell = `<div id="root"><main style="background:#040711;color:#f8fafc;min-height:100vh;padding:4rem 1.5rem;font-family:Inter,sans-serif"><div style="max-width:960px;margin:0 auto"><h1>${escHtml(seo.h1)}</h1><p style="color:#94a3b8;font-size:1.125rem;line-height:1.6">${escHtml(seo.description)}</p></div></main></div>`;
@@ -136,7 +146,7 @@ console.log(`Prerendering ${routeEntries.length} routes into dist/...`);
 
 let count = 0;
 for (const [route, seo] of routeEntries) {
-  const html = renderHtmlForSeo(seo);
+  const html = renderHtmlForSeo(route, seo);
   if (route === '/') {
     fs.writeFileSync(templatePath, html, 'utf8');
   } else {
@@ -148,7 +158,7 @@ for (const [route, seo] of routeEntries) {
 }
 
 // Generate dist/404.html for real server-level HTTP 404 responses
-const notFoundHtml = renderHtmlForSeo(ALL_ROUTES_SEO['/404']);
+const notFoundHtml = renderHtmlForSeo('/404', ALL_ROUTES_SEO['/404']);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
 console.log(`Successfully generated ${count} static HTML route files + dist/404.html.`);
